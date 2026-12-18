@@ -60,7 +60,7 @@
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-none">Escutatória 60+</h1>
             <span id="db-status-badge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-800 text-teal-200 border border-teal-700">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Base Ativa
+              Base Local
             </span>
           </div>
           <p class="hidden sm:block text-teal-200 text-xs mt-0.5">Acolhimento emocional e escuta ativa online</p>
@@ -81,7 +81,7 @@
           </button>
           <button id="tab-psychologist" onclick="switchView('psychologist')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition-all cursor-pointer">
             <i data-lucide="video" class="w-4 h-4"></i>
-            <span>Voluntário(a)</span>
+            <span>Voluntário</span>
           </button>
           <button id="tab-admin" onclick="switchView('admin')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition-all cursor-pointer">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -106,7 +106,7 @@
             Precisa conversar com alguém que escuta de verdade?
           </h2>
           <p class="text-teal-100 text-sm sm:text-lg max-w-2xl leading-relaxed">
-            Digite seu nome e clique em <strong>Conversar Agora</strong> para falar com um voluntário disponível, ou escolha um profissional abaixo.
+            Digite seu nome e clique em <strong>Conversar Agora</strong> para falar com um Voluntário disponível, ou escolha um profissional abaixo.
           </p>
         </div>
 
@@ -150,7 +150,7 @@
             <input
               id="senior-chat-input"
               type="text"
-              placeholder="Escreva uma mensagem para o voluntário..."
+              placeholder="Escreva uma mensagem para o Voluntário..."
               class="flex-1 bg-white text-slate-900 text-sm sm:text-base px-4 py-2.5 rounded-xl border border-slate-300"
               onkeydown="if(event.key==='Enter') sendRoomChat('senior')"
             />
@@ -181,8 +181,8 @@
         <div class="w-16 h-16 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center mx-auto">
           <i data-lucide="stethoscope" class="w-8 h-8"></i>
         </div>
-        <h2 class="text-2xl font-extrabold text-slate-900">Acesso do Voluntários</h2>
-        <p class="text-sm text-slate-600">Digite sua senha de voluntário para gerenciar sua disponibilidade, atender idosos e registrar o histórico.</p>
+        <h2 class="text-2xl font-extrabold text-slate-900">Acesso do Voluntário</h2>
+        <p class="text-sm text-slate-600">Digite sua senha de Voluntário para gerenciar sua disponibilidade, atender idosos e registrar o histórico.</p>
         <form onsubmit="unlockPsychologist(event)" class="space-y-3 text-left">
           <div>
             <label for="psych-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha da Equipe de Voluntários</label>
@@ -236,7 +236,7 @@
             <button
               onclick="lockPsychologist()"
               class="border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer"
-              title="Sair / Bloquear acesso do voluntário"
+              title="Sair / Bloquear acesso do Voluntário"
             >
               <i data-lucide="lock" class="w-4 h-4"></i>
               <span>Sair</span>
@@ -357,7 +357,7 @@
           <i data-lucide="lock" class="w-8 h-8"></i>
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900">Área Administrativa</h2>
-        <p class="text-sm text-slate-600">Digite a senha de administrador para cadastrar voluntários e consultar o histórico geral.</p>
+        <p class="text-sm text-slate-600">Digite a senha de administrador para cadastrar Voluntários e consultar o histórico geral.</p>
         <form onsubmit="unlockAdmin(event)" class="space-y-3 text-left">
           <div>
             <label for="admin-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha de Acesso</label>
@@ -380,7 +380,7 @@
         <!-- Indicadores -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-bold text-slate-500 uppercase">Voluntário Cadastrados</p>
+            <p class="text-xs font-bold text-slate-500 uppercase">Voluntários Cadastrados</p>
             <p id="stat-total-psychs" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -397,7 +397,7 @@
           </div>
         </div>
 
-        <!-- Cadastro / Edição de Voluntário + Segurança -->
+        <!-- Cadastro / Edição de Voluntário + Banco de Dados Único -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
             <div class="flex items-center justify-between mb-4">
@@ -442,11 +442,10 @@
             </form>
           </div>
 
-          <!-- Alterar Senha / Bloquear Admin -->
+          <!-- Senhas + Conexão com Banco de Dados Único (Firebase RTDB) -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <h3 class="text-lg font-extrabold text-slate-900">Senhas de Acesso</h3>
-              <p class="text-xs text-slate-600">Defina a senha da equipe de Voluntários e do administrador.</p>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Senha dos Voluntários (atual: <span id="current-psych-pass-hint" class="text-teal-800"></span>)</label>
                 <div class="flex gap-2">
@@ -467,35 +466,40 @@
               </div>
             </div>
 
-            <!-- Base Compartilhada Simples (Sem Planilha) -->
+            <!-- Banco de Dados Único na Nuvem (Firebase Realtime Database) -->
             <div class="pt-3 border-t border-slate-200 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                  <i data-lucide="globe" class="w-4 h-4 text-emerald-700"></i>
-                  <span>Base Compartilhada (Celular do Idoso)</span>
+                  <i data-lucide="database" class="w-4 h-4 text-emerald-700"></i>
+                  <span>Base Única na Nuvem</span>
                 </h4>
-                <button type="button" onclick="pullFromSharedHub(true)" class="text-xs font-bold text-teal-700 hover:underline cursor-pointer">
-                  Atualizar agora
+                <button type="button" onclick="document.getElementById('rtdb-help-modal').classList.remove('hidden')" class="text-[11px] font-bold text-teal-700 hover:underline cursor-pointer">
+                  Como criar (2 min)
                 </button>
               </div>
               <p class="text-[11px] text-slate-600 leading-relaxed">
-                Código da rede para sincronizar Voluntários e status entre dispositivos (ex.: seu computador e o celular do idoso):
+                Cole a URL do seu <strong>Firebase Realtime Database</strong> para que <strong>todos os celulares e navegadores</strong> usem a mesma base de dados em tempo real:
               </p>
               <div class="flex gap-2">
                 <input
-                  id="admin-shared-room-code"
-                  type="text"
-                  placeholder="Ex: escutatoria60-equipe"
+                  id="admin-rtdb-url"
+                  type="url"
+                  placeholder="https://seu-app-default-rtdb.firebaseio.com"
                   class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"
                 />
-                <button type="button" onclick="saveSharedHubCode()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-                  Ativar Rede
+                <button type="button" onclick="saveRtdbUrl()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
+                  Conectar
                 </button>
               </div>
-              <button type="button" onclick="copyShareableSyncLink()" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
-                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                <span>Copiar Link Direto para o Celular do Idoso</span>
-              </button>
+              <div class="flex gap-2">
+                <button type="button" onclick="syncWithRtdb(true)" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 rounded-xl cursor-pointer">
+                  Sincronizar Agora
+                </button>
+                <button type="button" onclick="copyShareableSyncLink()" class="flex-1 bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>Copiar Link Conectado</span>
+                </button>
+              </div>
             </div>
 
             <button onclick="lockAdmin()" class="w-full border border-rose-300 text-rose-700 hover:bg-rose-50 font-bold text-sm py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
@@ -537,6 +541,29 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal de Instruções Firebase Realtime Database (Gratuito) -->
+  <div id="rtdb-help-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Como criar a Base Única Gratuita (2 min)</h3>
+        <button onclick="document.getElementById('rtdb-help-modal').classList.add('hidden')" class="p-2 rounded-xl hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <ol class="text-xs sm:text-sm text-slate-700 space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200 list-decimal list-inside leading-relaxed">
+        <li>Acesse <strong>console.firebase.google.com</strong> e clique em <strong>Criar projeto</strong> (pode dar o nome <code>escutatoria-60</code>).</li>
+        <li>No menu lateral, vá em <strong>Criação &gt; Realtime Database</strong> e clique em <strong>Criar banco de dados</strong>.</li>
+        <li>Escolha <strong>Iniciar no modo de teste</strong> (para liberar leitura/escrita entre os dispositivos da equipe e dos idosos).</li>
+        <li>Copie a <strong>URL do banco</strong> que aparece no topo (ex.: <code>https://escutatoria-60-default-rtdb.firebaseio.com</code>), cole no campo <strong>Base Única na Nuvem</strong> no Admin e clique em <strong>Conectar</strong>.</li>
+        <li>Pronto! Clique em <strong>Copiar Link Conectado</strong> para enviar ao celular do idoso e dos Voluntários — todos vão enxergar <strong>a mesma base de dados</strong> em tempo real.</li>
+      </ol>
+      <p class="text-[11px] text-slate-500">
+        Dica opcional: você também pode colar essa URL diretamente na constante <code>FIXED_RTDB_URL</code> no código HTML se quiser que todo mundo já abra conectado sem nem precisar do link.
+      </p>
+      <button onclick="document.getElementById('rtdb-help-modal').classList.add('hidden')" class="w-full py-3 rounded-xl bg-teal-800 text-white font-bold cursor-pointer">Entendi</button>
+    </div>
+  </div>
 
   <!-- Modal de Agendamento Simplificado -->
   <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -591,90 +618,19 @@
     </div>
   </div>
 
-  <!-- Modal de Instruções Google Planilhas -->
-  <div id="sheets-help-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">Conectar ao Google Planilhas</h3>
-        <button onclick="toggleSheetsHelpModal(false)" class="p-2 rounded-xl hover:bg-slate-100 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Para manter os Voluntários e o histórico salvos em uma planilha do Google sem custo:
-      </p>
-      <ol class="text-xs sm:text-sm text-slate-700 space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 list-decimal list-inside">
-        <li>Abra uma nova planilha no <strong>Google Planilhas</strong> e vá em <strong>Extensões &gt; Apps Script</strong>.</li>
-        <li>Apague o conteúdo atual e cole o script abaixo. Depois clique em <strong>Implantar &gt; Nova implantação</strong> escolhendo <strong>App da Web</strong>, com acesso definido para <strong>Qualquer pessoa</strong>.</li>
-        <li>Copie a <strong>URL do App da Web</strong> gerada (termina com <code>/exec</code>), cole no campo <strong>Base via Google Planilha</strong> no Admin e clique em <strong>Salvar e Sincronizar</strong>.</li>
-      </ol>
-      <pre class="bg-slate-900 text-emerald-300 text-[11px] p-3.5 rounded-2xl overflow-x-auto leading-relaxed">function doGet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const stateSheet = ss.getSheetByName('EstadoJSON') || ss.insertSheet('EstadoJSON');
-  const raw = stateSheet.getRange('A1').getValue();
-  return ContentService.createTextOutput(raw || '{}')
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const bodyText = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-  const data = JSON.parse(bodyText);
-
-  // 1. Salva snapshot completo para sincronizar o app
-  const stateSheet = ss.getSheetByName('EstadoJSON') || ss.insertSheet('EstadoJSON');
-  stateSheet.getRange('A1').setValue(bodyText);
-
-  // 2. Atualiza aba legível de Voluntários
-  const psychSheet = ss.getSheetByName('Voluntários') || ss.insertSheet('Voluntários');
-  psychSheet.clearContents();
-  psychSheet.appendRow(['ID', 'Nome', 'CRP', 'Foco', 'Turno', 'Status', 'Atualizado Em']);
-  const psychs = Array.isArray(data.psychologists) ? data.psychologists : [];
-  psychs.forEach(p => {
-    psychSheet.appendRow([
-      p.id || '',
-      p.name || '',
-      p.crp || '',
-      p.specialty || '',
-      p.shift || '',
-      p.online ? 'ONLINE' : 'OFFLINE',
-      new Date().toLocaleString('pt-BR')
-    ]);
-  });
-
-  // 3. Atualiza aba legível de Histórico de Atendimentos
-  const histSheet = ss.getSheetByName('Historico') || ss.insertSheet('Historico');
-  histSheet.clearContents();
-  histSheet.appendRow(['ID', 'Idoso(a)', 'Voluntário(a)', 'Data/Hora', 'Duracao', 'Observacoes']);
-  const hist = Array.isArray(data.history) ? data.history : [];
-  hist.forEach(h => {
-    histSheet.appendRow([
-      h.id || '',
-      h.seniorName || '',
-      h.psychName || '',
-      h.dateStr || '',
-      h.duration || '',
-      h.notes || ''
-    ]);
-  });
-
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, count: psychs.length }))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-      <button onclick="toggleSheetsHelpModal(false)" class="w-full py-3 rounded-xl bg-teal-800 text-white font-bold cursor-pointer">Fechar</button>
-    </div>
-  </div>
-
   <!-- Notificação Flutuante (Toast) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 
   <!-- Script Principal -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    // =========================================================
+    // OPCIONAL: COLE A URL DO SEU FIREBASE REALTIME DATABASE AQUI
+    // PARA QUE TODOS OS USUÁRIOS JÁ ABRAM NA MESMA BASE ÚNICA:
+    // Exemplo: "https://escutatoria-60-default-rtdb.firebaseio.com"
+    // =========================================================
+    const FIXED_RTDB_URL = "https://escutatoria-60-default-rtdb.firebaseio.com";
 
-    // Carrega PeerJS de forma assíncrona e segura para não bloquear a tela caso o CDN oscile
+    // Carrega PeerJS de forma assíncrona e segura para vídeo entre dispositivos
     function loadPeerJsSafely() {
       if (window.Peer) return;
       const script = document.createElement('script');
@@ -685,7 +641,7 @@ function doPost(e) {
     loadPeerJsSafely();
 
     // =========================================================
-    // 1. CONFIGURAÇÃO PWA (MANIFEST DINÂMICO + SERVICE WORKER)
+    // 1. CONFIGURAÇÃO PWA
     // =========================================================
     let deferredInstallPrompt = null;
 
@@ -725,13 +681,12 @@ function doPost(e) {
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
       } else {
-        const modal = document.getElementById('pwa-help-modal');
-        if (modal) modal.classList.remove('hidden');
+        document.getElementById('pwa-help-modal')?.classList.remove('hidden');
       }
     };
 
     // =========================================================
-    // 2. ESTADO GLOBAL E BASE DE DADOS PERSISTENTE
+    // 2. ESTADO GLOBAL E BASE DE DADOS ÚNICA
     // =========================================================
     const DEFAULT_PSYCHOLOGISTS = [
       {
@@ -770,79 +725,48 @@ function doPost(e) {
       psychologistPassword: 'psi123',
       adminUnlocked: false,
       adminPassword: 'admin123',
-      sharedHubCode: 'escutatoria60-rede-principal',
+      rtdbUrl: FIXED_RTDB_URL,
       activeSeniorCall: null,
       activePsychCall: null,
       scheduleTargetPsychId: null,
-      db: null,
-      auth: null,
-      user: null,
-      dbReady: false,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'escutatoria-60-mais'
+      cloudConnected: false
     };
 
     const STORAGE_KEYS = {
-      PSYCHOLOGISTS: 'escutatoria60_psychologists_v4',
-      QUEUE: 'escutatoria60_queue_v4',
-      HISTORY: 'escutatoria60_history_v4',
-      ADMIN_PASS: 'escutatoria60_admin_pass_v4',
-      PSYCH_PASS: 'escutatoria60_psych_pass_v4',
-      SHARED_HUB: 'escutatoria60_shared_hub_v4',
-      SHEETS_URL: 'escutatoria60_sheets_url_v4'
+      PSYCHOLOGISTS: 'escutatoria60_psychologists_v5',
+      QUEUE: 'escutatoria60_queue_v5',
+      HISTORY: 'escutatoria60_history_v5',
+      ADMIN_PASS: 'escutatoria60_admin_pass_v5',
+      PSYCH_PASS: 'escutatoria60_psych_pass_v5',
+      RTDB_URL: 'escutatoria60_rtdb_url_v5'
     };
 
     const liveChannel = (() => {
       try {
         if ('BroadcastChannel' in window) {
-          return new BroadcastChannel('escutatoria60_live_channel_v4');
+          return new BroadcastChannel('escutatoria60_live_channel_v5');
         }
       } catch (e) {}
       return null;
     })();
 
-    // =========================================================
-    // 2B. PERSISTÊNCIA EM INDEXEDDB, TOAST E NAVEGAÇÃO
-    // =========================================================
-    function openEscutatoriaDb() {
-      return new Promise((resolve) => {
-        try {
-          if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open('Escutatoria60DB', 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains('state_store')) {
-              db.createObjectStore('state_store', { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
+    function normalizeRtdbUrl(rawUrl) {
+      const cleaned = String(rawUrl || '').trim().replace(/\/+$/, '');
+      if (!cleaned) return '';
+      if (!cleaned.startsWith('https://')) return '';
+      return cleaned;
     }
 
-    async function saveToIndexedDB(snapshot) {
-      try {
-        const db = await openEscutatoriaDb();
-        if (!db) return;
-        const tx = db.transaction('state_store', 'readwrite');
-        tx.objectStore('state_store').put({ id: 'main_snapshot', ...snapshot });
-      } catch (e) {}
-    }
-
-    async function loadFromIndexedDB() {
-      try {
-        const db = await openEscutatoriaDb();
-        if (!db) return null;
-        return await new Promise((resolve) => {
-          const tx = db.transaction('state_store', 'readonly');
-          const req = tx.objectStore('state_store').get('main_snapshot');
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
+    function updateDbBadge(connected) {
+      appState.cloudConnected = !!connected;
+      const badge = document.getElementById('db-status-badge');
+      if (!badge) return;
+      if (connected) {
+        badge.className = 'inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-800/80 text-emerald-100 border border-emerald-500';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> Base Única Online`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-800/80 text-amber-100 border border-amber-500';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Base Local`;
       }
     }
 
@@ -893,14 +817,12 @@ function doPost(e) {
     };
 
     // =========================================================
-    // 2C. CÂMERA, SALA VIRTUAL, AGENDAMENTO E CHAT
+    // 3. CÂMERA, SALA VIRTUAL, AGENDAMENTO E CHAT
     // =========================================================
     const activeMediaStreams = { senior: null, psych: null };
-    const remoteFrameTargets = { senior: null, psych: null };
     const frameTimers = { senior: null, psych: null };
     const peerInstances = { senior: null, psych: null };
     const activePeerCalls = { senior: null, psych: null };
-    let presencePingTimer = null;
 
     function getRoomNameForPsych(psych) {
       return `escutatoria60-sala-${String(psych?.id || 'geral').replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -945,10 +867,7 @@ function doPost(e) {
         throw new Error('Navegador sem suporte à câmera.');
       }
       try {
-        return await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user' },
-          audio: true
-        });
+        return await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
       } catch (e1) {
         try {
           return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
@@ -967,28 +886,18 @@ function doPost(e) {
 
     function broadcastRoomMessage(payload) {
       try {
-        if (liveChannel) {
-          liveChannel.postMessage(payload);
-        }
+        if (liveChannel) liveChannel.postMessage(payload);
       } catch (e) {}
       try {
-        localStorage.setItem('escutatoria60_room_signal', JSON.stringify({
-          ...payload,
-          _ts: Date.now() + Math.random()
-        }));
+        localStorage.setItem('escutatoria60_room_signal', JSON.stringify({ ...payload, _ts: Date.now() + Math.random() }));
       } catch (e) {}
     }
 
     function setupWebRtcForRoom(role, roomName, selfName, localStream) {
       cleanupPeerConnection(role);
       if (!window.Peer) return;
-
       try {
-        // O Voluntário assume o ID fixo da sala para receber chamadas; o idoso cria um ID único e liga para a sala
-        const peerId = role === 'psych'
-          ? roomName
-          : `${roomName}-senior-${Math.random().toString(36).slice(2, 8)}`;
-
+        const peerId = role === 'psych' ? roomName : `${roomName}-senior-${Math.random().toString(36).slice(2, 8)}`;
         const peer = new window.Peer(peerId, { debug: 0 });
         peerInstances[role] = peer;
 
@@ -1000,9 +909,7 @@ function doPost(e) {
             remoteVideo.classList.remove('hidden');
             remoteVideo.play().catch(() => {});
           }
-          if (remoteFrame) {
-            remoteFrame.classList.add('hidden');
-          }
+          if (remoteFrame) remoteFrame.classList.add('hidden');
           applyRemotePresence(role === 'senior' ? 'psych' : 'senior', roomName, role === 'senior' ? 'Voluntário(a)' : 'Idoso(a)');
         };
 
@@ -1020,11 +927,8 @@ function doPost(e) {
           activePeerCalls[role] = incomingCall;
           const partnerLabel = incomingCall?.metadata?.name || (role === 'psych' ? 'Idoso(a)' : 'Voluntário(a)');
           applyRemotePresence(role === 'psych' ? 'senior' : 'psych', roomName, partnerLabel);
-          if (localStream) {
-            incomingCall.answer(localStream);
-          } else {
-            incomingCall.answer();
-          }
+          if (localStream) incomingCall.answer(localStream);
+          else incomingCall.answer();
           incomingCall.on('stream', attachRemoteStream);
         });
       } catch (e) {}
@@ -1036,10 +940,7 @@ function doPost(e) {
         const myRoom = getRoomNameForPsych({ id: appState.activeSeniorCall.psychId });
         if (msg.roomName === myRoom) {
           const img = document.getElementById('senior-remote-frame');
-          if (img) {
-            img.src = msg.dataUrl;
-            img.classList.remove('hidden');
-          }
+          if (img) { img.src = msg.dataUrl; img.classList.remove('hidden'); }
           applyRemotePresence('psych', msg.roomName, msg.senderName);
         }
       }
@@ -1047,10 +948,7 @@ function doPost(e) {
         const myRoom = getRoomNameForPsych({ id: appState.activePsychCall.psychId });
         if (msg.roomName === myRoom) {
           const img = document.getElementById('psych-remote-frame');
-          if (img) {
-            img.src = msg.dataUrl;
-            img.classList.remove('hidden');
-          }
+          if (img) { img.src = msg.dataUrl; img.classList.remove('hidden'); }
           applyRemotePresence('senior', msg.roomName, msg.senderName);
         }
       }
@@ -1062,26 +960,13 @@ function doPost(e) {
       canvas.width = 240;
       canvas.height = 180;
       const ctx = canvas.getContext('2d');
-
       frameTimers[role] = setInterval(() => {
         try {
           if (localVideoEl && localVideoEl.readyState >= 2 && ctx) {
             ctx.drawImage(localVideoEl, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.45);
-            broadcastRoomMessage({
-              type: 'VIDEO_FRAME',
-              senderRole: role,
-              roomName,
-              senderName,
-              dataUrl
-            });
+            broadcastRoomMessage({ type: 'VIDEO_FRAME', senderRole: role, roomName, senderName, dataUrl: canvas.toDataURL('image/jpeg', 0.45) });
           }
-          broadcastRoomMessage({
-            type: 'ROOM_PRESENCE_PING',
-            senderRole: role,
-            roomName,
-            senderName
-          });
+          broadcastRoomMessage({ type: 'ROOM_PRESENCE_PING', senderRole: role, roomName, senderName });
         } catch (e) {}
       }, 450);
     }
@@ -1090,12 +975,8 @@ function doPost(e) {
       const container = document.getElementById(containerId);
       if (!container) return;
       stopMediaStream(role);
-      remoteFrameTargets[role] = roomName;
 
-      const remoteLabel = role === 'senior'
-        ? (partnerName || 'Voluntário(a)')
-        : (partnerName || 'Idoso(a)');
-
+      const remoteLabel = role === 'senior' ? (partnerName || 'Voluntário(a)') : (partnerName || 'Idoso(a)');
       container.innerHTML = `
         <div class="w-full h-full grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-slate-950 text-white">
           <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 flex flex-col items-center justify-center min-h-[175px]">
@@ -1129,10 +1010,7 @@ function doPost(e) {
       try {
         stream = await acquireCameraStream();
         activeMediaStreams[role] = stream;
-        if (localVideo) {
-          localVideo.srcObject = stream;
-          localVideo.play().catch(() => {});
-        }
+        if (localVideo) { localVideo.srcObject = stream; localVideo.play().catch(() => {}); }
       } catch (err) {
         showToast('Permita o acesso à câmera/microfone se desejar vídeo ao vivo. O chat continua ativo!', 'info');
       }
@@ -1140,17 +1018,9 @@ function doPost(e) {
       startFrameBroadcast(role, roomName, selfName, localVideo);
       setupWebRtcForRoom(role, roomName, selfName, stream);
       setTimeout(() => {
-        if (window.Peer && !peerInstances[role]) {
-          setupWebRtcForRoom(role, roomName, selfName, stream);
-        }
+        if (window.Peer && !peerInstances[role]) setupWebRtcForRoom(role, roomName, selfName, stream);
       }, 1500);
-
-      broadcastRoomMessage({
-        type: 'ROOM_PRESENCE_PING',
-        senderRole: role,
-        roomName,
-        senderName: selfName
-      });
+      broadcastRoomMessage({ type: 'ROOM_PRESENCE_PING', senderRole: role, roomName, senderName: selfName });
     }
 
     window.retryCamera = async function(role) {
@@ -1159,13 +1029,10 @@ function doPost(e) {
       try {
         const stream = await acquireCameraStream();
         activeMediaStreams[role] = stream;
-        if (localVideo) {
-          localVideo.srcObject = stream;
-          await localVideo.play().catch(() => {});
-        }
+        if (localVideo) { localVideo.srcObject = stream; await localVideo.play().catch(() => {}); }
         showToast('Câmera ativada!', 'success');
       } catch (e) {
-        showToast('Não foi possível acessar a câmera neste dispositivo/janela.', 'error');
+        showToast('Não foi possível acessar a câmera neste dispositivo.', 'error');
       }
     };
 
@@ -1184,29 +1051,14 @@ function doPost(e) {
       const psych = appState.psychologists.find(p => p.id === psychId);
       if (!psych) return;
       const seniorName = (customName || document.getElementById('senior-quick-name')?.value || '').trim() || 'Idoso(a)';
-
       const reqId = 'req_' + Date.now();
-      const newReq = {
-        id: reqId,
-        seniorName,
-        psychId: psych.id,
-        psychName: psych.name,
-        type: 'Conversa Imediata',
-        period: 'Agora',
-        status: 'waiting',
-        createdAt: Date.now()
-      };
-      appState.queue = [newReq, ...appState.queue.filter(q => !(q.seniorName === seniorName && q.psychId === psych.id))];
-      saveLocalBackup();
+      appState.queue = [
+        { id: reqId, seniorName, psychId: psych.id, psychName: psych.name, type: 'Conversa Imediata', period: 'Agora', status: 'waiting', createdAt: Date.now() },
+        ...appState.queue.filter(q => !(q.seniorName === seniorName && q.psychId === psych.id))
+      ];
+      saveAndSync();
 
-      appState.activeSeniorCall = {
-        requestId: reqId,
-        psychId: psych.id,
-        psychName: psych.name,
-        seniorName,
-        startedAt: Date.now()
-      };
-
+      appState.activeSeniorCall = { requestId: reqId, psychId: psych.id, psychName: psych.name, seniorName, startedAt: Date.now() };
       const roomBox = document.getElementById('senior-live-room');
       const titleEl = document.getElementById('senior-room-title');
       if (roomBox) roomBox.classList.remove('hidden');
@@ -1222,13 +1074,7 @@ function doPost(e) {
       const call = appState.activeSeniorCall;
       if (call) {
         const durationMin = Math.max(1, Math.round((Date.now() - (call.startedAt || Date.now())) / 60000));
-        recordCompletedSession({
-          seniorName: call.seniorName,
-          psychId: call.psychId,
-          psychName: call.psychName,
-          duration: `${durationMin} min`,
-          notes: 'Acolhimento online concluído pelo idoso.'
-        });
+        recordCompletedSession({ seniorName: call.seniorName, psychId: call.psychId, psychName: call.psychName, duration: `${durationMin} min`, notes: 'Acolhimento online concluído pelo idoso.' });
         removeQueueItem(call.requestId);
       }
       appState.activeSeniorCall = null;
@@ -1243,12 +1089,9 @@ function doPost(e) {
       const psych = appState.psychologists.find(p => p.id === psychId);
       if (!psych) return;
       appState.scheduleTargetPsychId = psychId;
-      const modal = document.getElementById('schedule-modal');
-      const label = document.getElementById('schedule-modal-psych');
-      const nameInput = document.getElementById('schedule-senior-name');
-      if (label) label.textContent = `Profissional: ${psych.name} (${psych.crp})`;
-      if (nameInput) nameInput.value = (document.getElementById('senior-quick-name')?.value || '').trim();
-      if (modal) modal.classList.remove('hidden');
+      document.getElementById('schedule-modal-psych').textContent = `Profissional: ${psych.name} (${psych.crp})`;
+      document.getElementById('schedule-senior-name').value = (document.getElementById('senior-quick-name')?.value || '').trim();
+      document.getElementById('schedule-modal').classList.remove('hidden');
     };
 
     window.closeScheduleModal = function() {
@@ -1261,44 +1104,26 @@ function doPost(e) {
       if (!psych) return;
       const seniorName = (document.getElementById('schedule-senior-name')?.value || '').trim() || 'Idoso(a)';
       const period = document.getElementById('schedule-period')?.value || 'Hoje — Tarde';
-      const item = {
-        id: 'sched_' + Date.now(),
-        seniorName,
-        psychId: psych.id,
-        psychName: psych.name,
-        type: 'Agendamento',
-        period,
-        status: 'scheduled',
-        createdAt: Date.now()
-      };
-      appState.queue = [item, ...appState.queue];
-      saveLocalBackup();
+      appState.queue = [{ id: 'sched_' + Date.now(), seniorName, psychId: psych.id, psychName: psych.name, type: 'Agendamento', period, status: 'scheduled', createdAt: Date.now() }, ...appState.queue];
+      saveAndSync();
       closeScheduleModal();
       renderAll();
       showToast(`Horário agendado com ${psych.name} (${period})!`, 'success');
     };
 
     window.sendRoomChat = function(senderRole) {
-      const inputId = senderRole === 'senior' ? 'senior-chat-input' : 'psych-chat-input';
-      const input = document.getElementById(inputId);
+      const input = document.getElementById(senderRole === 'senior' ? 'senior-chat-input' : 'psych-chat-input');
       const text = (input?.value || '').trim();
       if (!text) return;
-
-      const senderLabel = senderRole === 'senior'
-        ? (appState.activeSeniorCall?.seniorName || 'Idoso(a)')
-        : (appState.activePsychCall?.psychName || 'Voluntário(a)');
-
-      const targetRole = senderRole === 'senior' ? 'psych' : 'senior';
+      const senderLabel = senderRole === 'senior' ? (appState.activeSeniorCall?.seniorName || 'Idoso(a)') : (appState.activePsychCall?.psychName || 'Voluntário(a)');
       appendChatMessage('senior', senderLabel, text);
       appendChatMessage('psych', senderLabel, text);
-
-      broadcastRoomMessage({ type: 'ROOM_CHAT', targetRole, sender: senderLabel, text });
+      broadcastRoomMessage({ type: 'ROOM_CHAT', targetRole: senderRole === 'senior' ? 'psych' : 'senior', sender: senderLabel, text });
       input.value = '';
     };
 
     function appendChatMessage(role, sender, text) {
-      const boxId = role === 'senior' ? 'senior-chat-messages' : 'psych-chat-messages';
-      const box = document.getElementById(boxId);
+      const box = document.getElementById(role === 'senior' ? 'senior-chat-messages' : 'psych-chat-messages');
       if (!box) return;
       const line = document.createElement('div');
       line.className = 'bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800';
@@ -1308,7 +1133,7 @@ function doPost(e) {
     }
 
     // =========================================================
-    // 6. FLUXO DO Voluntário (SENHA + SALA + FILA + HISTÓRICO)
+    // 4. FLUXO DO VOLUNTÁRIO
     // =========================================================
     window.unlockPsychologist = function(event) {
       event.preventDefault();
@@ -1320,7 +1145,7 @@ function doPost(e) {
         if (window.lucide) lucide.createIcons();
         showToast('Acesso do Voluntário liberado!', 'success');
       } else {
-        showToast('Senha do Voluntário incorreta. Tente novamente.', 'error');
+        showToast('Senha do Voluntário incorreta.', 'error');
       }
     };
 
@@ -1336,12 +1161,9 @@ function doPost(e) {
 
     window.updatePsychologistPassword = function() {
       const newPass = document.getElementById('psych-new-password')?.value.trim() || '';
-      if (newPass.length < 4) {
-        showToast('A senha dos Voluntários deve ter pelo menos 4 caracteres.', 'error');
-        return;
-      }
+      if (newPass.length < 4) return showToast('A senha deve ter pelo menos 4 caracteres.', 'error');
       appState.psychologistPassword = newPass;
-      saveLocalBackup(true, true);
+      saveAndSync();
       document.getElementById('psych-new-password').value = '';
       renderAdminView();
       showToast('Senha dos Voluntários atualizada!', 'success');
@@ -1356,10 +1178,7 @@ function doPost(e) {
       const psych = appState.psychologists.find(p => p.id === appState.selectedPsychologistId);
       if (!psych) return;
       psych.online = !psych.online;
-      saveLocalBackup();
-      if (appState.dbReady && appState.user) {
-        setDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists', psych.id), psych).catch(() => {});
-      }
+      saveAndSync();
       renderAll();
       showToast(`Status alterado para ${psych.online ? 'ONLINE' : 'OFFLINE'}.`, 'info');
     };
@@ -1367,38 +1186,21 @@ function doPost(e) {
     window.openPsychOwnRoom = async function(reqId = null) {
       const psych = appState.psychologists.find(p => p.id === appState.selectedPsychologistId);
       if (!psych) return;
-
       let seniorName = '';
       if (reqId) {
         const req = appState.queue.find(q => q.id === reqId);
-        if (req) {
-          seniorName = req.seniorName;
-          req.status = 'in_call';
-          saveLocalBackup();
-        }
+        if (req) { seniorName = req.seniorName; req.status = 'in_call'; saveAndSync(); }
       } else {
         const activeReq = appState.queue.find(q => q.psychId === psych.id);
         if (activeReq) seniorName = activeReq.seniorName;
       }
 
-      appState.activePsychCall = {
-        requestId: reqId,
-        psychId: psych.id,
-        psychName: psych.name,
-        seniorName,
-        startedAt: Date.now()
-      };
-
-      const roomCard = document.getElementById('psych-live-room');
-      if (roomCard) roomCard.classList.remove('hidden');
-      const titleEl = document.getElementById('psych-room-title');
-      if (titleEl) titleEl.textContent = seniorName ? `Sala de ${psych.name} — Atendendo ${seniorName}` : `Sala Virtual de ${psych.name}`;
-      const nameInput = document.getElementById('psych-session-senior-name');
-      if (nameInput) nameInput.value = seniorName;
-
-      const roomName = getRoomNameForPsych(psych);
-      await mountVideoRoom('psych-video-container', roomName, psych.name, 'psych', seniorName);
-      showToast('Sua sala virtual está aberta e conectada!', 'success');
+      appState.activePsychCall = { requestId: reqId, psychId: psych.id, psychName: psych.name, seniorName, startedAt: Date.now() };
+      document.getElementById('psych-live-room')?.classList.remove('hidden');
+      document.getElementById('psych-room-title').textContent = seniorName ? `Sala de ${psych.name} — Atendendo ${seniorName}` : `Sala Virtual de ${psych.name}`;
+      document.getElementById('psych-session-senior-name').value = seniorName;
+      await mountVideoRoom('psych-video-container', getRoomNameForPsych(psych), psych.name, 'psych', seniorName);
+      showToast('Sua sala virtual está aberta!', 'success');
     };
 
     window.finishPsychSession = function() {
@@ -1406,64 +1208,36 @@ function doPost(e) {
       const psych = appState.psychologists.find(p => p.id === appState.selectedPsychologistId);
       const seniorName = document.getElementById('psych-session-senior-name')?.value.trim() || 'Idoso(a) Atendido(a)';
       const notes = document.getElementById('psych-session-notes')?.value.trim() || 'Escuta ativa realizada com acolhimento.';
-      const startedAt = appState.activePsychCall?.startedAt || Date.now();
-      const durationMin = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
-
-      if (psych) {
-        recordCompletedSession({
-          seniorName,
-          psychId: psych.id,
-          psychName: psych.name,
-          duration: `${durationMin} min`,
-          notes
-        });
-      }
-
-      if (appState.activePsychCall?.requestId) {
-        removeQueueItem(appState.activePsychCall.requestId);
-      }
-
+      const durationMin = Math.max(1, Math.round((Date.now() - (appState.activePsychCall?.startedAt || Date.now())) / 60000));
+      if (psych) recordCompletedSession({ seniorName, psychId: psych.id, psychName: psych.name, duration: `${durationMin} min`, notes });
+      if (appState.activePsychCall?.requestId) removeQueueItem(appState.activePsychCall.requestId);
       appState.activePsychCall = null;
       document.getElementById('psych-live-room')?.classList.add('hidden');
-      const vc = document.getElementById('psych-video-container');
-      if (vc) vc.innerHTML = '';
-      const notesEl = document.getElementById('psych-session-notes');
-      if (notesEl) notesEl.value = '';
+      document.getElementById('psych-video-container').innerHTML = '';
+      document.getElementById('psych-session-notes').value = '';
       renderAll();
-      showToast('Atendimento salvo no histórico com sucesso!', 'success');
+      showToast('Atendimento salvo no histórico!', 'success');
     };
 
     function removeQueueItem(reqId) {
       if (!reqId) return;
       appState.queue = appState.queue.filter(q => q.id !== reqId);
-      saveLocalBackup();
-      if (appState.dbReady && appState.user) {
-        deleteDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'queue', reqId)).catch(() => {});
-      }
+      saveAndSync();
     }
 
     function recordCompletedSession({ seniorName, psychId, psychName, duration, notes }) {
-      const histId = 'hist_' + Date.now();
       const now = new Date();
-      const record = {
-        id: histId,
-        seniorName,
-        psychId,
-        psychName,
+      appState.history = [{
+        id: 'hist_' + Date.now(),
+        seniorName, psychId, psychName,
         dateStr: now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-        duration,
-        notes,
-        endedAt: Date.now()
-      };
-      appState.history = [record, ...appState.history];
-      saveLocalBackup();
-      if (appState.dbReady && appState.user) {
-        setDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'history', histId), record).catch(() => {});
-      }
+        duration, notes, endedAt: Date.now()
+      }, ...appState.history];
+      saveAndSync();
     }
 
     // =========================================================
-    // 7. PAINEL ADMIN (SENHA + CRUD Voluntários + HISTÓRICO)
+    // 5. PAINEL ADMIN
     // =========================================================
     window.unlockAdmin = function(event) {
       event.preventDefault();
@@ -1474,7 +1248,7 @@ function doPost(e) {
         renderAdminView();
         showToast('Painel Admin desbloqueado!', 'success');
       } else {
-        showToast('Senha incorreta. Tente novamente.', 'error');
+        showToast('Senha incorreta.', 'error');
       }
     };
 
@@ -1486,14 +1260,11 @@ function doPost(e) {
 
     window.updateAdminPassword = function() {
       const newPass = document.getElementById('admin-new-password')?.value.trim() || '';
-      if (newPass.length < 4) {
-        showToast('A nova senha deve ter pelo menos 4 caracteres.', 'error');
-        return;
-      }
+      if (newPass.length < 4) return showToast('A nova senha deve ter pelo menos 4 caracteres.', 'error');
       appState.adminPassword = newPass;
-      saveLocalBackup();
+      saveAndSync();
       document.getElementById('admin-new-password').value = '';
-      showToast('Senha administrativa atualizada e salva!', 'success');
+      showToast('Senha administrativa atualizada!', 'success');
     };
 
     window.savePsychologistForm = function(event) {
@@ -1504,35 +1275,19 @@ function doPost(e) {
       const specialty = document.getElementById('admin-psych-specialty')?.value.trim() || '';
       const shift = document.getElementById('admin-psych-shift')?.value || 'Manhã e Tarde';
       const online = document.getElementById('admin-psych-online')?.checked ?? true;
-
-      if (!name || !crp) {
-        showToast('Preencha Nome e CRP do Voluntário.', 'error');
-        return;
-      }
+      if (!name || !crp) return showToast('Preencha Nome e CRP do Voluntário.', 'error');
 
       const psychId = idInput || ('psych_' + Date.now());
       const psychObj = { id: psychId, name, crp, specialty, shift, online };
-
       const existingIdx = appState.psychologists.findIndex(p => p.id === psychId);
-      if (existingIdx >= 0) {
-        appState.psychologists[existingIdx] = psychObj;
-      } else {
-        appState.psychologists.push(psychObj);
-      }
+      if (existingIdx >= 0) appState.psychologists[existingIdx] = psychObj;
+      else appState.psychologists.push(psychObj);
+      if (!appState.selectedPsychologistId) appState.selectedPsychologistId = psychId;
 
-      if (!appState.selectedPsychologistId) {
-        appState.selectedPsychologistId = psychId;
-      }
-
-      saveLocalBackup();
-
-      if (appState.dbReady && appState.user) {
-        setDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists', psychId), psychObj).catch(() => {});
-      }
-
+      saveAndSync();
       resetPsychologistForm();
       renderAll();
-      showToast(`${name} salvo(a) na base de dados com sucesso!`, 'success');
+      showToast(`${name} salvo(a) na base de dados!`, 'success');
     };
 
     window.editPsychologistAdmin = function(psychId) {
@@ -1561,35 +1316,23 @@ function doPost(e) {
       const psych = appState.psychologists.find(p => p.id === psychId);
       if (!psych) return;
       psych.online = !psych.online;
-      saveLocalBackup();
-      if (appState.dbReady && appState.user) {
-        setDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists', psych.id), psych).catch(() => {});
-      }
+      saveAndSync();
       renderAll();
     };
 
     window.deletePsychologistAdmin = function(psychId) {
       appState.psychologists = appState.psychologists.filter(p => p.id !== psychId);
-      if (appState.selectedPsychologistId === psychId) {
-        appState.selectedPsychologistId = appState.psychologists[0]?.id || '';
-      }
-      saveLocalBackup();
-      if (appState.dbReady && appState.user) {
-        deleteDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists', psychId)).catch(() => {});
-      }
+      if (appState.selectedPsychologistId === psychId) appState.selectedPsychologistId = appState.psychologists[0]?.id || '';
+      saveAndSync();
       renderAll();
       showToast('Voluntário removido da lista.', 'info');
     };
 
     // =========================================================
-    // 8. RENDERIZAÇÃO DA INTERFACE
+    // 6. RENDERIZAÇÃO
     // =========================================================
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderAll() {
@@ -1630,16 +1373,13 @@ function doPost(e) {
             </div>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${escapeHtml(p.specialty)}</p>
           </div>
-
           <div class="pt-2">
             ${p.online
               ? `<button onclick="startSeniorRoomWithPsych('${p.id}')" class="senior-focus w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base py-3.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 cursor-pointer">
-                  <i data-lucide="video" class="w-5 h-5"></i>
-                  <span>Entrar na Sala de Conversa</span>
+                  <i data-lucide="video" class="w-5 h-5"></i><span>Entrar na Sala de Conversa</span>
                 </button>`
               : `<button onclick="openScheduleModal('${p.id}')" class="senior-focus w-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-base py-3 px-4 rounded-xl border border-amber-300 flex items-center justify-center gap-2 cursor-pointer">
-                  <i data-lucide="calendar" class="w-5 h-5"></i>
-                  <span>Agendar Horário</span>
+                  <i data-lucide="calendar" class="w-5 h-5"></i><span>Agendar Horário</span>
                 </button>`
             }
           </div>
@@ -1658,7 +1398,6 @@ function doPost(e) {
 
       const selector = document.getElementById('psych-selector');
       if (!selector) return;
-
       selector.innerHTML = appState.psychologists.map(p =>
         `<option value="${p.id}" ${p.id === appState.selectedPsychologistId ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.crp)})</option>`
       ).join('');
@@ -1672,7 +1411,6 @@ function doPost(e) {
         statusBtn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${currentPsych.online ? 'bg-emerald-600' : 'bg-slate-500'}"></span><span>${currentPsych.online ? 'Status: ONLINE (Visível)' : 'Status: OFFLINE'}</span>`;
       }
 
-      // Fila do Voluntário
       const queueList = document.getElementById('psych-queue-list');
       const queueCount = document.getElementById('psych-queue-count');
       const myQueue = appState.queue.filter(q => !currentPsych || q.psychId === currentPsych.id);
@@ -1686,14 +1424,11 @@ function doPost(e) {
                 <p class="font-extrabold text-slate-900">${escapeHtml(q.seniorName)}</p>
                 <p class="text-xs text-slate-600">${escapeHtml(q.type)} • ${escapeHtml(q.period)}</p>
               </div>
-              <button onclick="openPsychOwnRoom('${q.id}')" class="bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
-                Atender na Sala
-              </button>
+              <button onclick="openPsychOwnRoom('${q.id}')" class="bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Atender na Sala</button>
             </div>
           `).join('');
       }
 
-      // Histórico do Voluntário
       const histList = document.getElementById('psych-history-list');
       const histCount = document.getElementById('psych-history-count');
       const myHistory = appState.history.filter(h => !currentPsych || h.psychId === currentPsych.id);
@@ -1724,8 +1459,8 @@ function doPost(e) {
 
       const psiHint = document.getElementById('current-psych-pass-hint');
       if (psiHint) psiHint.textContent = appState.psychologistPassword;
-      const hubInput = document.getElementById('admin-shared-room-code');
-      if (hubInput && !hubInput.value) hubInput.value = appState.sharedHubCode;
+      const rtdbInput = document.getElementById('admin-rtdb-url');
+      if (rtdbInput && document.activeElement !== rtdbInput) rtdbInput.value = appState.rtdbUrl || '';
 
       document.getElementById('stat-total-psychs').textContent = appState.psychologists.length;
       document.getElementById('stat-online-psychs').textContent = appState.psychologists.filter(p => p.online).length;
@@ -1765,11 +1500,7 @@ function doPost(e) {
       const container = document.getElementById('admin-history-list');
       const filter = document.getElementById('admin-history-filter')?.value || 'ALL';
       if (!container) return;
-
-      const filtered = filter === 'ALL'
-        ? appState.history
-        : appState.history.filter(h => h.psychId === filter);
-
+      const filtered = filter === 'ALL' ? appState.history : appState.history.filter(h => h.psychId === filter);
       container.innerHTML = filtered.length === 0
         ? `<p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl border border-dashed border-slate-200">Nenhum atendimento concluído registrado até o momento.</p>`
         : filtered.map(h => `
@@ -1784,7 +1515,7 @@ function doPost(e) {
     };
 
     // =========================================================
-    // 8B. PERSISTÊNCIA LOCAL, REDE COMPARTILHADA E SINCRONIZAÇÃO
+    // 7. SINCRONIZAÇÃO COM BASE ÚNICA (FIREBASE RTDB VIA REST)
     // =========================================================
     function buildSnapshot() {
       return {
@@ -1793,12 +1524,11 @@ function doPost(e) {
         history: appState.history,
         adminPassword: appState.adminPassword,
         psychologistPassword: appState.psychologistPassword,
-        sharedHubCode: appState.sharedHubCode,
         updatedAt: Date.now()
       };
     }
 
-    function applyStateSnapshot(snap, { fromRemote = false } = {}) {
+    function applyStateSnapshot(snap) {
       if (!snap || typeof snap !== 'object') return;
       if (Array.isArray(snap.psychologists) && snap.psychologists.length > 0) {
         appState.psychologists = snap.psychologists;
@@ -1806,52 +1536,128 @@ function doPost(e) {
           appState.selectedPsychologistId = appState.psychologists[0].id;
         }
       }
-      if (Array.isArray(snap.queue)) {
-        appState.queue = snap.queue;
-      }
-      if (Array.isArray(snap.history)) {
-        appState.history = snap.history;
-      }
-      if (typeof snap.adminPassword === 'string' && snap.adminPassword.length >= 4) {
-        appState.adminPassword = snap.adminPassword;
-      }
-      if (typeof snap.psychologistPassword === 'string' && snap.psychologistPassword.length >= 4) {
-        appState.psychologistPassword = snap.psychologistPassword;
-      }
-      if (typeof snap.sharedHubCode === 'string' && snap.sharedHubCode.trim()) {
-        appState.sharedHubCode = snap.sharedHubCode.trim();
-      }
-      if (fromRemote) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.PSYCHOLOGISTS, JSON.stringify(appState.psychologists));
-          localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(appState.queue));
-          localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(appState.history));
-        } catch (e) {}
+      if (Array.isArray(snap.queue)) appState.queue = snap.queue;
+      if (Array.isArray(snap.history)) appState.history = snap.history;
+      if (typeof snap.adminPassword === 'string' && snap.adminPassword.length >= 4) appState.adminPassword = snap.adminPassword;
+      if (typeof snap.psychologistPassword === 'string' && snap.psychologistPassword.length >= 4) appState.psychologistPassword = snap.psychologistPassword;
+    }
+
+    function persistLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PSYCHOLOGISTS, JSON.stringify(appState.psychologists));
+        localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(appState.queue));
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(appState.history));
+        localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, appState.adminPassword);
+        localStorage.setItem(STORAGE_KEYS.PSYCH_PASS, appState.psychologistPassword);
+        if (appState.rtdbUrl) localStorage.setItem(STORAGE_KEYS.RTDB_URL, appState.rtdbUrl);
+      } catch (e) {}
+      if (liveChannel) {
+        try { liveChannel.postMessage({ type: 'STATE_UPDATED', snapshot: buildSnapshot() }); } catch (e) {}
       }
     }
+
+    async function pushToRtdb(snap) {
+      const base = normalizeRtdbUrl(appState.rtdbUrl);
+      if (!base) return false;
+      try {
+        const res = await fetch(`${base}/escutatoria60.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(snap)
+        });
+        if (res.ok) {
+          updateDbBadge(true);
+          return true;
+        }
+      } catch (e) {}
+      updateDbBadge(false);
+      return false;
+    }
+
+    window.syncWithRtdb = async function(showFeedback = false) {
+      const base = normalizeRtdbUrl(appState.rtdbUrl);
+      if (!base) {
+        updateDbBadge(false);
+        if (showFeedback) showToast('Informe a URL do Firebase Realtime Database primeiro.', 'info');
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/escutatoria60.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Falha ao ler banco');
+        const remote = await res.json();
+        updateDbBadge(true);
+        if (remote && Array.isArray(remote.psychologists) && remote.psychologists.length > 0) {
+          applyStateSnapshot(remote);
+          persistLocalOnly();
+          renderAll();
+          if (showFeedback) showToast('Base única sincronizada com sucesso!', 'success');
+        } else {
+          // Banco ainda vazio: envia estado inicial
+          await pushToRtdb(buildSnapshot());
+          if (showFeedback) showToast('Base inicial enviada para a nuvem!', 'success');
+        }
+      } catch (e) {
+        updateDbBadge(false);
+        if (showFeedback) showToast('Não foi possível conectar. Verifique se a URL e o modo de teste estão ativos.', 'error');
+      }
+    };
+
+    function saveAndSync() {
+      persistLocalOnly();
+      pushToRtdb(buildSnapshot());
+    }
+
+    window.saveRtdbUrl = async function() {
+      const raw = document.getElementById('admin-rtdb-url')?.value || '';
+      const clean = normalizeRtdbUrl(raw);
+      if (!clean) {
+        showToast('Cole uma URL válida começando com https:// (ex.: https://meu-app-default-rtdb.firebaseio.com)', 'error');
+        return;
+      }
+      appState.rtdbUrl = clean;
+      persistLocalOnly();
+      await syncWithRtdb(true);
+    };
+
+    window.copyShareableSyncLink = function() {
+      try {
+        const baseUrl = window.location.href.split('#')[0];
+        const shareUrl = appState.rtdbUrl
+          ? `${baseUrl}#db=${encodeURIComponent(appState.rtdbUrl)}`
+          : baseUrl;
+        const aux = document.createElement('textarea');
+        aux.value = shareUrl;
+        document.body.appendChild(aux);
+        aux.select();
+        document.execCommand('copy');
+        document.body.removeChild(aux);
+        showToast(
+          appState.rtdbUrl
+            ? 'Link conectado à Base Única copiado! Envie para qualquer celular ou navegador.'
+            : 'Link copiado! Conecte a Base Única acima para compartilhar os dados entre dispositivos.',
+          'success'
+        );
+      } catch (e) {
+        showToast('Não foi possível copiar o link.', 'error');
+      }
+    };
 
     function applyRemotePresence(senderRole, roomName, senderName) {
       if (!roomName) return;
       const viewerRole = senderRole === 'psych' ? 'senior' : 'psych';
       const activeCall = viewerRole === 'senior' ? appState.activeSeniorCall : appState.activePsychCall;
       if (!activeCall) return;
-      const myRoom = getRoomNameForPsych({ id: activeCall.psychId });
-      if (myRoom !== roomName) return;
-
+      if (getRoomNameForPsych({ id: activeCall.psychId }) !== roomName) return;
       const badge = document.getElementById(`${viewerRole}-remote-badge`);
       const title = document.getElementById(`${viewerRole}-remote-title`);
       if (badge) {
         badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 mb-1.5';
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Conectado na sala`;
       }
-      if (senderName && title) {
-        title.textContent = senderName;
-      }
+      if (senderName && title) title.textContent = senderName;
       if (viewerRole === 'psych' && senderName) {
         const nameInput = document.getElementById('psych-session-senior-name');
-        if (nameInput && !nameInput.value.trim()) {
-          nameInput.value = senderName;
-        }
+        if (nameInput && !nameInput.value.trim()) nameInput.value = senderName;
       }
     }
 
@@ -1859,16 +1665,10 @@ function doPost(e) {
       liveChannel.onmessage = (event) => {
         const msg = event?.data;
         if (!msg || typeof msg !== 'object') return;
-        if (msg.type === 'VIDEO_FRAME') {
-          handleIncomingVideoFrame(msg);
-        } else if (msg.type === 'ROOM_PRESENCE_PING') {
-          applyRemotePresence(msg.senderRole, msg.roomName, msg.senderName);
-        } else if (msg.type === 'ROOM_CHAT') {
-          if (msg.targetRole) appendChatMessage(msg.targetRole, msg.sender, msg.text);
-        } else if (msg.type === 'STATE_UPDATED' && msg.snapshot) {
-          applyStateSnapshot(msg.snapshot, { fromRemote: true });
-          renderAll();
-        }
+        if (msg.type === 'VIDEO_FRAME') handleIncomingVideoFrame(msg);
+        else if (msg.type === 'ROOM_PRESENCE_PING') applyRemotePresence(msg.senderRole, msg.roomName, msg.senderName);
+        else if (msg.type === 'ROOM_CHAT' && msg.targetRole) appendChatMessage(msg.targetRole, msg.sender, msg.text);
+        else if (msg.type === 'STATE_UPDATED' && msg.snapshot) { applyStateSnapshot(msg.snapshot); renderAll(); }
       };
     }
 
@@ -1876,221 +1676,47 @@ function doPost(e) {
       if (e.key === 'escutatoria60_room_signal' && e.newValue) {
         try {
           const msg = JSON.parse(e.newValue);
-          if (msg?.type === 'VIDEO_FRAME') {
-            handleIncomingVideoFrame(msg);
-          } else if (msg?.type === 'ROOM_PRESENCE_PING') {
-            applyRemotePresence(msg.senderRole, msg.roomName, msg.senderName);
-          } else if (msg?.type === 'ROOM_CHAT' && msg.targetRole) {
-            appendChatMessage(msg.targetRole, msg.sender, msg.text);
-          }
+          if (msg?.type === 'VIDEO_FRAME') handleIncomingVideoFrame(msg);
+          else if (msg?.type === 'ROOM_PRESENCE_PING') applyRemotePresence(msg.senderRole, msg.roomName, msg.senderName);
+          else if (msg?.type === 'ROOM_CHAT' && msg.targetRole) appendChatMessage(msg.targetRole, msg.sender, msg.text);
         } catch (err) {}
-        return;
       }
-      if (!e.key || !Object.values(STORAGE_KEYS).includes(e.key)) return;
-      try {
-        const p = localStorage.getItem(STORAGE_KEYS.PSYCHOLOGISTS);
-        const q = localStorage.getItem(STORAGE_KEYS.QUEUE);
-        const h = localStorage.getItem(STORAGE_KEYS.HISTORY);
-        if (p) appState.psychologists = JSON.parse(p);
-        if (q) appState.queue = JSON.parse(q);
-        if (h) appState.history = JSON.parse(h);
-        renderAll();
-      } catch (err) {}
     });
 
-    function saveLocalBackup(pushRemote = true) {
-      const snap = buildSnapshot();
+    function bootstrapApp() {
+      setupPwaAssets();
       try {
-        localStorage.setItem(STORAGE_KEYS.PSYCHOLOGISTS, JSON.stringify(appState.psychologists));
-        localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(appState.queue));
-        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(appState.history));
-        localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, appState.adminPassword);
-        localStorage.setItem(STORAGE_KEYS.PSYCH_PASS, appState.psychologistPassword);
-        localStorage.setItem(STORAGE_KEYS.SHARED_HUB, appState.sharedHubCode);
-      } catch (e) {}
-
-      try {
-        window.name = JSON.stringify({ escutatoria60Snapshot: snap });
-      } catch (e) {}
-
-      saveToIndexedDB(snap);
-
-      if (liveChannel) {
-        try {
-          liveChannel.postMessage({ type: 'STATE_UPDATED', snapshot: snap });
-        } catch (e) {}
-      }
-
-      if (pushRemote) {
-        pushToSharedHub(snap);
-      }
-    }
-
-    function getSharedHubEndpoint() {
-      const code = encodeURIComponent(String(appState.sharedHubCode || 'escutatoria60-rede-principal').trim() || 'escutatoria60-rede-principal');
-      return `https://kvdb.io/api/v1/buckets/${code}/keys/estado_principal`;
-    }
-
-    async function pushToSharedHub(snap) {
-      try {
-        await fetch(getSharedHubEndpoint(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(snap)
-        });
-      } catch (e) {}
-    }
-
-    window.pullFromSharedHub = async function(showFeedback = false) {
-      try {
-        const res = await fetch(getSharedHubEndpoint(), { cache: 'no-store' });
-        if (!res.ok) {
-          if (showFeedback) showToast('Nenhuma atualização remota nova encontrada agora.', 'info');
-          return;
-        }
-        const data = await res.json();
-        if (data && Array.isArray(data.psychologists) && data.psychologists.length > 0) {
-          applyStateSnapshot(data, { fromRemote: true });
-          renderAll();
-          if (showFeedback) showToast('Base compartilhada atualizada com sucesso!', 'success');
-        } else if (showFeedback) {
-          showToast('Base compartilhada ainda sem registros salvos.', 'info');
-        }
-      } catch (e) {
-        if (showFeedback) showToast('Sincronização em modo local ativa neste dispositivo.', 'info');
-      }
-    };
-
-    window.saveSharedHubCode = function() {
-      const input = document.getElementById('admin-shared-room-code');
-      const code = (input?.value || '').trim();
-      if (!code) {
-        showToast('Digite um código de rede válido.', 'error');
-        return;
-      }
-      appState.sharedHubCode = code;
-      saveLocalBackup(true);
-      pullFromSharedHub(true);
-    };
-
-    window.copyShareableSyncLink = function() {
-      try {
-        const compact = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(buildSnapshot())))));
-        const baseUrl = window.location.href.split('#')[0];
-        const shareUrl = `${baseUrl}#sync=${compact}`;
-        const aux = document.createElement('textarea');
-        aux.value = shareUrl;
-        document.body.appendChild(aux);
-        aux.select();
-        document.execCommand('copy');
-        document.body.removeChild(aux);
-        showToast('Link com os Voluntários copiado! Envie para o celular do idoso.', 'success');
-      } catch (e) {
-        showToast('Não foi possível gerar o link de compartilhamento.', 'error');
-      }
-    };
-
-    function parseHashSyncIfPresent() {
-      try {
+        // Verifica se o link veio com #db=URL do Firebase
         const hash = window.location.hash || '';
-        const idx = hash.indexOf('sync=');
-        if (idx === -1) return;
-        const encoded = hash.slice(idx + 5).split('&')[0];
-        if (!encoded) return;
-        const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(encoded))));
-        const parsed = JSON.parse(jsonStr);
-        applyStateSnapshot(parsed, { fromRemote: true });
-        saveLocalBackup(false);
-      } catch (e) {}
-    }
+        const dbIdx = hash.indexOf('db=');
+        if (dbIdx !== -1) {
+          const fromHash = decodeURIComponent(hash.slice(dbIdx + 3).split('&')[0]);
+          const cleanHashDb = normalizeRtdbUrl(fromHash);
+          if (cleanHashDb) appState.rtdbUrl = cleanHashDb;
+        }
 
-    function startCrossDeviceSyncLoop() {
-      setInterval(() => {
-        pullFromSharedHub(false);
-      }, 12000);
-    }
-
-    async function initCloudDatabase() {
-      try {
         const localP = localStorage.getItem(STORAGE_KEYS.PSYCHOLOGISTS);
         const localQ = localStorage.getItem(STORAGE_KEYS.QUEUE);
         const localH = localStorage.getItem(STORAGE_KEYS.HISTORY);
         const localAdminPass = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS);
         const localPsychPass = localStorage.getItem(STORAGE_KEYS.PSYCH_PASS);
-        const localHub = localStorage.getItem(STORAGE_KEYS.SHARED_HUB);
+        const localDbUrl = localStorage.getItem(STORAGE_KEYS.RTDB_URL);
 
         if (localP) appState.psychologists = JSON.parse(localP);
         if (localQ) appState.queue = JSON.parse(localQ);
         if (localH) appState.history = JSON.parse(localH);
         if (localAdminPass) appState.adminPassword = localAdminPass;
         if (localPsychPass) appState.psychologistPassword = localPsychPass;
-        if (localHub) appState.sharedHubCode = localHub;
-
-        if (window.name && window.name.includes('escutatoria60Snapshot')) {
-          const parsedName = JSON.parse(window.name);
-          if (parsedName?.escutatoria60Snapshot) {
-            applyStateSnapshot(parsedName.escutatoria60Snapshot);
-          }
-        }
-
-        const idbSnap = await loadFromIndexedDB();
-        if (idbSnap) {
-          applyStateSnapshot(idbSnap);
-        }
-
-        parseHashSyncIfPresent();
-        renderAll();
-        pullFromSharedHub(false);
-
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const fbApp = initializeApp(firebaseConfig);
-          appState.auth = getAuth(fbApp);
-          appState.db = getFirestore(fbApp);
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(appState.auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(appState.auth);
-          }
-          appState.user = appState.auth.currentUser;
-          appState.dbReady = true;
-
-          const psychCol = collection(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists');
-          onSnapshot(psychCol, (snap) => {
-            if (!snap.empty) {
-              const cloudPsychs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-              const mergedMap = new Map();
-              appState.psychologists.forEach(p => mergedMap.set(p.id, p));
-              cloudPsychs.forEach(p => mergedMap.set(p.id, { ...mergedMap.get(p.id), ...p }));
-              appState.psychologists = Array.from(mergedMap.values());
-              saveLocalBackup(false);
-              renderAll();
-            }
-          });
-
-          const histCol = collection(appState.db, 'artifacts', appState.appId, 'public', 'data', 'history');
-          onSnapshot(histCol, (snap) => {
-            if (!snap.empty) {
-              const cloudHist = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-              cloudHist.sort((a, b) => (b.endedAt || 0) - (a.endedAt || 0));
-              appState.history = cloudHist;
-              saveLocalBackup(false);
-              renderAll();
-            }
-          });
-        }
+        if (!appState.rtdbUrl && localDbUrl) appState.rtdbUrl = normalizeRtdbUrl(localDbUrl);
       } catch (e) {}
-    }
 
-    // =========================================================
-    // 9. INICIALIZAÇÃO SEGURA
-    // =========================================================
-    function bootstrapApp() {
-      setupPwaAssets();
       renderAll();
-      initCloudDatabase();
-      startCrossDeviceSyncLoop();
+      if (appState.rtdbUrl) {
+        syncWithRtdb(false);
+        setInterval(() => syncWithRtdb(false), 6000);
+      } else {
+        updateDbBadge(false);
+      }
     }
 
     if (document.readyState === 'loading') {
