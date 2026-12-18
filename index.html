@@ -81,7 +81,7 @@
           </button>
           <button id="tab-psychologist" onclick="switchView('psychologist')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition-all cursor-pointer">
             <i data-lucide="video" class="w-4 h-4"></i>
-            <span>Psicólogo</span>
+            <span>Voluntária(o)</span>
           </button>
           <button id="tab-admin" onclick="switchView('admin')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition-all cursor-pointer">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -106,7 +106,7 @@
             Precisa conversar com alguém que escuta de verdade?
           </h2>
           <p class="text-teal-100 text-sm sm:text-lg max-w-2xl leading-relaxed">
-            Digite seu nome e clique em <strong>Conversar Agora</strong> para falar com um psicólogo disponível, ou escolha um profissional abaixo.
+            Digite seu nome e clique em <strong>Conversar Agora</strong> para falar com um voluntário disponível, ou escolha um profissional abaixo.
           </p>
         </div>
 
@@ -150,7 +150,7 @@
             <input
               id="senior-chat-input"
               type="text"
-              placeholder="Escreva uma mensagem para o psicólogo..."
+              placeholder="Escreva uma mensagem para o voluntário..."
               class="flex-1 bg-white text-slate-900 text-sm sm:text-base px-4 py-2.5 rounded-xl border border-slate-300"
               onkeydown="if(event.key==='Enter') sendRoomChat('senior')"
             />
@@ -165,27 +165,27 @@
         </div>
       </div>
 
-      <!-- Grade de Psicólogos para o Idoso -->
+      <!-- Grade de Voluntários para o Idoso -->
       <div class="space-y-3">
-        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Psicólogos para Conversar</h3>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Voluntários para Conversar</h3>
         <div id="senior-psychologists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- VISÃO 2: PSICÓLOGO (SENHA + SALA VIRTUAL, FILA E PRONTUÁRIO) -->
+    <!-- VISÃO 2: VOLUNTÁRIO (SENHA + SALA VIRTUAL, FILA E PRONTUÁRIO) -->
     <!-- ========================================================= -->
     <section id="view-psychologist" class="hidden space-y-6">
-      <!-- Bloqueio por Senha para Psicólogos -->
+      <!-- Bloqueio por Senha para Voluntários -->
       <div id="psych-lock-screen" class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 text-center space-y-4">
         <div class="w-16 h-16 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center mx-auto">
           <i data-lucide="stethoscope" class="w-8 h-8"></i>
         </div>
-        <h2 class="text-2xl font-extrabold text-slate-900">Acesso do Psicólogo</h2>
-        <p class="text-sm text-slate-600">Digite sua senha de psicólogo para gerenciar sua disponibilidade, atender idosos e registrar o histórico.</p>
+        <h2 class="text-2xl font-extrabold text-slate-900">Acesso do Voluntários</h2>
+        <p class="text-sm text-slate-600">Digite sua senha de voluntário para gerenciar sua disponibilidade, atender idosos e registrar o histórico.</p>
         <form onsubmit="unlockPsychologist(event)" class="space-y-3 text-left">
           <div>
-            <label for="psych-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha da Equipe de Psicólogos</label>
+            <label for="psych-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha da Equipe de Voluntários</label>
             <input
               id="psych-password-input"
               type="password"
@@ -195,12 +195,12 @@
             />
           </div>
           <button type="submit" class="w-full bg-teal-800 hover:bg-teal-700 text-white font-bold py-3 rounded-xl shadow cursor-pointer">
-            Acessar Área do Psicólogo
+            Acessar Área do Voluntário
           </button>
         </form>
       </div>
 
-      <!-- Conteúdo Desbloqueado do Psicólogo -->
+      <!-- Conteúdo Desbloqueado do Voluntário -->
       <div id="psych-dashboard-content" class="hidden space-y-6">
         <!-- Barra de Controle do Profissional Conectado -->
         <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -236,7 +236,7 @@
             <button
               onclick="lockPsychologist()"
               class="border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer"
-              title="Sair / Bloquear acesso do psicólogo"
+              title="Sair / Bloquear acesso do voluntário"
             >
               <i data-lucide="lock" class="w-4 h-4"></i>
               <span>Sair</span>
@@ -244,7 +244,7 @@
           </div>
         </div>
 
-        <!-- Sala Virtual do Psicólogo -->
+        <!-- Sala Virtual do Voluntário -->
         <div id="psych-live-room" class="hidden bg-white rounded-2xl sm:rounded-3xl shadow-lg border-2 border-teal-600 overflow-hidden">
           <div class="bg-teal-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -318,7 +318,7 @@
           </div>
         </div>
 
-        <!-- Fila de Solicitações + Histórico do Psicólogo -->
+        <!-- Fila de Solicitações + Histórico do Voluntário -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Fila / Agendamentos -->
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
@@ -332,7 +332,7 @@
             <div id="psych-queue-list" class="space-y-3"></div>
           </div>
 
-          <!-- Histórico de Idosos Atendidos pelo Psicólogo -->
+          <!-- Histórico de Idosos Atendidos pelo Voluntário -->
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -357,7 +357,7 @@
           <i data-lucide="lock" class="w-8 h-8"></i>
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900">Área Administrativa</h2>
-        <p class="text-sm text-slate-600">Digite a senha de administrador para cadastrar psicólogos e consultar o histórico geral.</p>
+        <p class="text-sm text-slate-600">Digite a senha de administrador para cadastrar voluntários e consultar o histórico geral.</p>
         <form onsubmit="unlockAdmin(event)" class="space-y-3 text-left">
           <div>
             <label for="admin-password-input" class="block text-xs font-bold text-slate-700 mb-1">Senha de Acesso</label>
@@ -380,7 +380,7 @@
         <!-- Indicadores -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-bold text-slate-500 uppercase">Psicólogos Cadastrados</p>
+            <p class="text-xs font-bold text-slate-500 uppercase">Voluntário Cadastrados</p>
             <p id="stat-total-psychs" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -397,11 +397,11 @@
           </div>
         </div>
 
-        <!-- Cadastro / Edição de Psicólogo + Segurança -->
+        <!-- Cadastro / Edição de Voluntário + Segurança -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
             <div class="flex items-center justify-between mb-4">
-              <h3 id="admin-form-title" class="text-lg font-extrabold text-slate-900">Cadastrar Novo Psicólogo</h3>
+              <h3 id="admin-form-title" class="text-lg font-extrabold text-slate-900">Cadastrar Novo Voluntário</h3>
               <button type="button" onclick="resetPsychologistForm()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer">
                 Limpar Formulário
               </button>
@@ -436,7 +436,7 @@
                   <span>Disponível Online imediatamente após salvar</span>
                 </label>
                 <button type="submit" class="bg-teal-800 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow cursor-pointer">
-                  Salvar Psicólogo na Base
+                  Salvar Voluntário na Base
                 </button>
               </div>
             </form>
@@ -446,11 +446,11 @@
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <h3 class="text-lg font-extrabold text-slate-900">Senhas de Acesso</h3>
-              <p class="text-xs text-slate-600">Defina a senha da equipe de psicólogos e do administrador.</p>
+              <p class="text-xs text-slate-600">Defina a senha da equipe de Voluntários e do administrador.</p>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Senha dos Psicólogos (atual: <span id="current-psych-pass-hint" class="text-teal-800"></span>)</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Senha dos Voluntários (atual: <span id="current-psych-pass-hint" class="text-teal-800"></span>)</label>
                 <div class="flex gap-2">
-                  <input id="psych-new-password" type="password" placeholder="Nova senha psicólogo" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+                  <input id="psych-new-password" type="password" placeholder="Nova senha Voluntário" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
                   <button type="button" onclick="updatePsychologistPassword()" class="bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
                     Salvar
                   </button>
@@ -479,7 +479,7 @@
                 </button>
               </div>
               <p class="text-[11px] text-slate-600 leading-relaxed">
-                Código da rede para sincronizar psicólogos e status entre dispositivos (ex.: seu computador e o celular do idoso):
+                Código da rede para sincronizar Voluntários e status entre dispositivos (ex.: seu computador e o celular do idoso):
               </p>
               <div class="flex gap-2">
                 <input
@@ -505,9 +505,9 @@
           </div>
         </div>
 
-        <!-- Tabela de Psicólogos Cadastrados -->
+        <!-- Tabela de Voluntários Cadastrados -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-          <h3 class="text-lg font-extrabold text-slate-900">Equipe de Psicólogos Cadastrados</h3>
+          <h3 class="text-lg font-extrabold text-slate-900">Equipe de Voluntários Cadastrados</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
@@ -524,12 +524,12 @@
           </div>
         </div>
 
-        <!-- Histórico Geral de Idosos Atendidos por Psicólogo -->
+        <!-- Histórico Geral de Idosos Atendidos por Voluntário -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-lg font-extrabold text-slate-900">Histórico Geral de Atendimentos por Psicólogo</h3>
+            <h3 class="text-lg font-extrabold text-slate-900">Histórico Geral de Atendimentos por Voluntário</h3>
             <select id="admin-history-filter" onchange="renderAdminHistory()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
-              <option value="ALL">Todos os Psicólogos</option>
+              <option value="ALL">Todos os Voluntários</option>
             </select>
           </div>
           <div id="admin-history-list" class="space-y-3"></div>
@@ -601,7 +601,7 @@
         </button>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Para manter os psicólogos e o histórico salvos em uma planilha do Google sem custo:
+        Para manter os Voluntários e o histórico salvos em uma planilha do Google sem custo:
       </p>
       <ol class="text-xs sm:text-sm text-slate-700 space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 list-decimal list-inside">
         <li>Abra uma nova planilha no <strong>Google Planilhas</strong> e vá em <strong>Extensões &gt; Apps Script</strong>.</li>
@@ -625,8 +625,8 @@ function doPost(e) {
   const stateSheet = ss.getSheetByName('EstadoJSON') || ss.insertSheet('EstadoJSON');
   stateSheet.getRange('A1').setValue(bodyText);
 
-  // 2. Atualiza aba legível de Psicólogos
-  const psychSheet = ss.getSheetByName('Psicologos') || ss.insertSheet('Psicologos');
+  // 2. Atualiza aba legível de Voluntários
+  const psychSheet = ss.getSheetByName('Voluntários') || ss.insertSheet('Voluntários');
   psychSheet.clearContents();
   psychSheet.appendRow(['ID', 'Nome', 'CRP', 'Foco', 'Turno', 'Status', 'Atualizado Em']);
   const psychs = Array.isArray(data.psychologists) ? data.psychologists : [];
@@ -645,7 +645,7 @@ function doPost(e) {
   // 3. Atualiza aba legível de Histórico de Atendimentos
   const histSheet = ss.getSheetByName('Historico') || ss.insertSheet('Historico');
   histSheet.clearContents();
-  histSheet.appendRow(['ID', 'Idoso(a)', 'Psicologo(a)', 'Data/Hora', 'Duracao', 'Observacoes']);
+  histSheet.appendRow(['ID', 'Idoso(a)', 'Voluntário(a)', 'Data/Hora', 'Duracao', 'Observacoes']);
   const hist = Array.isArray(data.history) ? data.history : [];
   hist.forEach(h => {
     histSheet.appendRow([
@@ -984,7 +984,7 @@ function doPost(e) {
       if (!window.Peer) return;
 
       try {
-        // O psicólogo assume o ID fixo da sala para receber chamadas; o idoso cria um ID único e liga para a sala
+        // O Voluntário assume o ID fixo da sala para receber chamadas; o idoso cria um ID único e liga para a sala
         const peerId = role === 'psych'
           ? roomName
           : `${roomName}-senior-${Math.random().toString(36).slice(2, 8)}`;
@@ -1003,7 +1003,7 @@ function doPost(e) {
           if (remoteFrame) {
             remoteFrame.classList.add('hidden');
           }
-          applyRemotePresence(role === 'senior' ? 'psych' : 'senior', roomName, role === 'senior' ? 'Psicólogo(a)' : 'Idoso(a)');
+          applyRemotePresence(role === 'senior' ? 'psych' : 'senior', roomName, role === 'senior' ? 'Voluntário(a)' : 'Idoso(a)');
         };
 
         peer.on('open', () => {
@@ -1018,7 +1018,7 @@ function doPost(e) {
 
         peer.on('call', (incomingCall) => {
           activePeerCalls[role] = incomingCall;
-          const partnerLabel = incomingCall?.metadata?.name || (role === 'psych' ? 'Idoso(a)' : 'Psicólogo(a)');
+          const partnerLabel = incomingCall?.metadata?.name || (role === 'psych' ? 'Idoso(a)' : 'Voluntário(a)');
           applyRemotePresence(role === 'psych' ? 'senior' : 'psych', roomName, partnerLabel);
           if (localStream) {
             incomingCall.answer(localStream);
@@ -1093,7 +1093,7 @@ function doPost(e) {
       remoteFrameTargets[role] = roomName;
 
       const remoteLabel = role === 'senior'
-        ? (partnerName || 'Psicólogo(a)')
+        ? (partnerName || 'Voluntário(a)')
         : (partnerName || 'Idoso(a)');
 
       container.innerHTML = `
@@ -1174,7 +1174,7 @@ function doPost(e) {
       const seniorName = (nameInput?.value || '').trim() || 'Idoso(a)';
       const onlinePsych = appState.psychologists.find(p => p.online) || appState.psychologists[0];
       if (!onlinePsych) {
-        showToast('Nenhum psicólogo cadastrado no momento.', 'error');
+        showToast('Nenhum Voluntário cadastrado no momento.', 'error');
         return;
       }
       startSeniorRoomWithPsych(onlinePsych.id, seniorName);
@@ -1286,7 +1286,7 @@ function doPost(e) {
 
       const senderLabel = senderRole === 'senior'
         ? (appState.activeSeniorCall?.seniorName || 'Idoso(a)')
-        : (appState.activePsychCall?.psychName || 'Psicólogo(a)');
+        : (appState.activePsychCall?.psychName || 'Voluntário(a)');
 
       const targetRole = senderRole === 'senior' ? 'psych' : 'senior';
       appendChatMessage('senior', senderLabel, text);
@@ -1308,7 +1308,7 @@ function doPost(e) {
     }
 
     // =========================================================
-    // 6. FLUXO DO PSICÓLOGO (SENHA + SALA + FILA + HISTÓRICO)
+    // 6. FLUXO DO Voluntário (SENHA + SALA + FILA + HISTÓRICO)
     // =========================================================
     window.unlockPsychologist = function(event) {
       event.preventDefault();
@@ -1318,9 +1318,9 @@ function doPost(e) {
         document.getElementById('psych-password-input').value = '';
         renderPsychologistView();
         if (window.lucide) lucide.createIcons();
-        showToast('Acesso do psicólogo liberado!', 'success');
+        showToast('Acesso do Voluntário liberado!', 'success');
       } else {
-        showToast('Senha do psicólogo incorreta. Tente novamente.', 'error');
+        showToast('Senha do Voluntário incorreta. Tente novamente.', 'error');
       }
     };
 
@@ -1331,20 +1331,20 @@ function doPost(e) {
       appState.psychologistUnlocked = false;
       renderPsychologistView();
       if (window.lucide) lucide.createIcons();
-      showToast('Sessão do psicólogo encerrada.', 'info');
+      showToast('Sessão do Voluntário encerrada.', 'info');
     };
 
     window.updatePsychologistPassword = function() {
       const newPass = document.getElementById('psych-new-password')?.value.trim() || '';
       if (newPass.length < 4) {
-        showToast('A senha dos psicólogos deve ter pelo menos 4 caracteres.', 'error');
+        showToast('A senha dos Voluntários deve ter pelo menos 4 caracteres.', 'error');
         return;
       }
       appState.psychologistPassword = newPass;
       saveLocalBackup(true, true);
       document.getElementById('psych-new-password').value = '';
       renderAdminView();
-      showToast('Senha dos psicólogos atualizada!', 'success');
+      showToast('Senha dos Voluntários atualizada!', 'success');
     };
 
     window.changeLoggedPsychologist = function(psychId) {
@@ -1463,7 +1463,7 @@ function doPost(e) {
     }
 
     // =========================================================
-    // 7. PAINEL ADMIN (SENHA + CRUD PSICÓLOGOS + HISTÓRICO)
+    // 7. PAINEL ADMIN (SENHA + CRUD Voluntários + HISTÓRICO)
     // =========================================================
     window.unlockAdmin = function(event) {
       event.preventDefault();
@@ -1506,7 +1506,7 @@ function doPost(e) {
       const online = document.getElementById('admin-psych-online')?.checked ?? true;
 
       if (!name || !crp) {
-        showToast('Preencha Nome e CRP do psicólogo.', 'error');
+        showToast('Preencha Nome e CRP do Voluntário.', 'error');
         return;
       }
 
@@ -1548,7 +1548,7 @@ function doPost(e) {
     };
 
     window.resetPsychologistForm = function() {
-      document.getElementById('admin-form-title').textContent = 'Cadastrar Novo Psicólogo';
+      document.getElementById('admin-form-title').textContent = 'Cadastrar Novo Voluntário';
       document.getElementById('admin-psych-id').value = '';
       document.getElementById('admin-psych-name').value = '';
       document.getElementById('admin-psych-crp').value = '';
@@ -1578,7 +1578,7 @@ function doPost(e) {
         deleteDoc(doc(appState.db, 'artifacts', appState.appId, 'public', 'data', 'psychologists', psychId)).catch(() => {});
       }
       renderAll();
-      showToast('Psicólogo removido da lista.', 'info');
+      showToast('Voluntário removido da lista.', 'info');
     };
 
     // =========================================================
@@ -1607,8 +1607,8 @@ function doPost(e) {
       const onlineCount = appState.psychologists.filter(p => p.online).length;
       if (summary) {
         summary.innerHTML = onlineCount > 0
-          ? `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> ${onlineCount} psicólogo(s) online e prontos para conversar agora.`
-          : `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Nenhum psicólogo online neste instante — escolha um profissional abaixo para agendar.`;
+          ? `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> ${onlineCount} Voluntário(s) online e prontos para conversar agora.`
+          : `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Nenhum Voluntário online neste instante — escolha um profissional abaixo para agendar.`;
       }
 
       const sorted = [...appState.psychologists].sort((a, b) => Number(b.online) - Number(a.online));
@@ -1672,7 +1672,7 @@ function doPost(e) {
         statusBtn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${currentPsych.online ? 'bg-emerald-600' : 'bg-slate-500'}"></span><span>${currentPsych.online ? 'Status: ONLINE (Visível)' : 'Status: OFFLINE'}</span>`;
       }
 
-      // Fila do psicólogo
+      // Fila do Voluntário
       const queueList = document.getElementById('psych-queue-list');
       const queueCount = document.getElementById('psych-queue-count');
       const myQueue = appState.queue.filter(q => !currentPsych || q.psychId === currentPsych.id);
@@ -1693,7 +1693,7 @@ function doPost(e) {
           `).join('');
       }
 
-      // Histórico do psicólogo
+      // Histórico do Voluntário
       const histList = document.getElementById('psych-history-list');
       const histCount = document.getElementById('psych-history-count');
       const myHistory = appState.history.filter(h => !currentPsych || h.psychId === currentPsych.id);
@@ -1755,7 +1755,7 @@ function doPost(e) {
       const filterSel = document.getElementById('admin-history-filter');
       if (filterSel) {
         const currentFilter = filterSel.value || 'ALL';
-        filterSel.innerHTML = `<option value="ALL">Todos os Psicólogos</option>` +
+        filterSel.innerHTML = `<option value="ALL">Todos os Voluntários</option>` +
           appState.psychologists.map(p => `<option value="${p.id}" ${p.id === currentFilter ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
       }
       renderAdminHistory();
@@ -1984,7 +1984,7 @@ function doPost(e) {
         aux.select();
         document.execCommand('copy');
         document.body.removeChild(aux);
-        showToast('Link com os psicólogos copiado! Envie para o celular do idoso.', 'success');
+        showToast('Link com os Voluntários copiado! Envie para o celular do idoso.', 'success');
       } catch (e) {
         showToast('Não foi possível gerar o link de compartilhamento.', 'error');
       }
